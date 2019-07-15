@@ -22,17 +22,16 @@ DOCKER_NETWORK_NO_INTERNET_NAME=multiav-no-internet-bridge
 DOCKER_NETWORK_INTERNET=10.168.137.0/24
 DOCKER_NETWORK_INTERNET_NAME=multiav-internet-bridge
 ```
-**INITIAL_SCAN_TIME_AVERAGE**: MultiAV:Extended tracks how long scans take on average. This is used to calculate multiple metrics depending on the scan strategy in use. This config defines the initial value in seconds.
-
-**DOCKER_NETWORK_NO_INTERNET**: Defines the subnet to use for the docker network without internet access. Use the CDIR notation to define the networks base address and subnet mask.
-
-**DOCKER_NETWORK_NO_INTERNET_NAME**: Defines the name of the docker network without internet access.
-
-**DOCKER_NETWORK_INTERNET**: Defines the subnet to use for the docker network with internet access. Use the CDIR notation to define the networks base address and subnet mask.
-
-**DOCKER_NETWORK_INTERNET_NAME**: Defines the name of the docker network with internet access.
+* **INITIAL_SCAN_TIME_AVERAGE**: MultiAV:Extended tracks how long scans take on average. This is used to calculate multiple metrics depending on the scan strategy in use. This config defines the initial value in seconds.
+* **DOCKER_NETWORK_NO_INTERNET**: Defines the subnet to use for the docker network without internet access. Use the CDIR notation to define the networks base address and subnet mask.
+* **DOCKER_NETWORK_NO_INTERNET_NAME**: Defines the name of the docker network without internet access.
+* **DOCKER_NETWORK_INTERNET**: Defines the subnet to use for the docker network with internet access. Use the CDIR notation to define the networks base address and subnet mask.
+* **DOCKER_NETWORK_INTERNET_NAME**: Defines the name of the docker network with internet access.
 ## Scan Strategy Settings
-
+MultiAV:Extended supports three scan strategies. A scan strategy refers to the way the program handles the scan tasks and dispatches them. The following list briefly describes the strategies:
+* **Local-No-Limit Strategy**: MultiAV will create as much containers as required to execute all tasks simultaneously on the local system. This behavior could overload the system when too many scans are executed in parallel. 
+* **Local-Limit Strategy**: The tasks will be dispached locally similar to the *local-no-limit strategy*. However, the strategy implements a queue in which each task is added on creation. You are able to define the maximal amount of containers and scans per container MultiAV is allowed to create. This allows to define boundaries to prevent overloading problems as possible with the *local-no-limit strategy*.
+* **Auto-Scale Strategy**: 
 ### Local-No-Limit Strategy
 ```
 SCAN_STRATEGY=local-no-limit
