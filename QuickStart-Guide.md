@@ -1,5 +1,4 @@
-# Quick Start Guide
-## Installation
+# Installation
 The following steps have to be executed in order to get MultiAV:Extended working. The guide is written for ubuntu bionic, but should work with other distributions with minor adjustments as well.
 1. Make sure your system is up to date.
 ```
@@ -29,12 +28,12 @@ cd multiav
 pip3 install -e . 
 ```
 
-## Configuration
+# Configuration
 MultiAV:Extended is configured via one config file called config.cfg. The file is annotated with additional comments explaining most of the parameters. For additional information about the configuration file, checkout the config.cfg page of the wiki [here]().
 ```
 vi multiav/config.cfg
 ```
-## Start the web interface
+# Start the web interface
 MultiAV:Extended can be used as python module (see the python api documentation [here]()) or via web interface. To start the web interface and the REST API, execute the following command:
 ```
 cd multiav
