@@ -40,3 +40,5 @@ cd multiav
 sudo python3 scripts/runserver.py
 ```
 Per default, the web server listens on port 8080. Access the web interface via http://localhost:8080
+### Web interface deployment
+MultiAV:Extended uses web.py as framework. Please refer to the web.py documentation for multiple deplyoment examples [here](http://webpy.org/cookbook/#deployment)
