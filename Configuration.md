@@ -75,7 +75,9 @@ CMD_DOCKER_MACHINE_CREATE=
 * **CMD_DOCKER_MACHINE_CREATE**: set the docker-machine create parameters here. the system appends what ever you'll set here to "docker-machine create " and executes it in order to create a new worker node. Check out the docker-machine drivers page [here](https://docs.docker.com/machine/drivers) to see which hyper-visors / cloud computing services are supported and refer to the drivers parameter explanation section to learn about the required parameters. Example for openstack (replace all values in curly brackets according to your setup): `CMD_DOCKER_MACHINE_CREATE=openstack --openstack-flavor-id {id} --openstack-image-id {guid} --openstack-auth-url https://xxx.yyy:5000/v3 --openstack-username {username} --openstack-password {password} --openstack-tenant-id {id} --openstack-tenant-name {name} --openstack-domain-name Default --openstack-ssh-user {user}`.
 # Plugin Configuration
 ```
-PLUGIN_ID=10
+[PLUGIN-A]
+#SCAN_TIMEOUT=
 #DOCKER_BUILD_URL_OVERRIDE=
+#ENABLE_INTERNET_ACCESS=
 DISABLED=1
 ```
