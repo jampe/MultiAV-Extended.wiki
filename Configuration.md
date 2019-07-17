@@ -74,6 +74,7 @@ CMD_DOCKER_MACHINE_CREATE=
 * **MAX_CONTAINERS_PER_MACHINE**: defines the maximal amount of container the system is allowed to create per worker node.
 * **CMD_DOCKER_MACHINE_CREATE**: set the docker-machine create parameters here. the system appends what ever you'll set here to "docker-machine create " and executes it in order to create a new worker node. Check out the docker-machine drivers page [here](https://docs.docker.com/machine/drivers) to see which hyper-visors / cloud computing services are supported and refer to the drivers parameter explanation section to learn about the required parameters. Example for openstack (replace all values in curly brackets according to your setup): `CMD_DOCKER_MACHINE_CREATE=openstack --openstack-flavor-id {id} --openstack-image-id {guid} --openstack-auth-url https://xxx.yyy:5000/v3 --openstack-username {username} --openstack-password {password} --openstack-tenant-id {id} --openstack-tenant-name {name} --openstack-domain-name Default --openstack-ssh-user {user}`.
 # Plugin Configuration
+For each plugin, the config file has it's own section with the corresponding config. The config values which are viable for all plugins are described below. Additionally, please refer to the default config file [here](https://github.com/danieljampen/multiav/blob/master/multiav/config.cfg) as it contains all possible config values for all supported plugins.
 ```
 [PLUGIN-A]
 #SCAN_TIMEOUT=
@@ -81,3 +82,9 @@ CMD_DOCKER_MACHINE_CREATE=
 #ENABLE_INTERNET_ACCESS=
 DISABLED=1
 ```
+* **[Optional] SCAN_TIMEOUT**: overwrites the timeout of the scan call itself. if the scanner does not report any results after the timeout expires, the result will be set to "timeout".
+* **[Optional] DOCKER_BUILD_URL_OVERRIDE**: can be used to set an URL from which the system will build the container instead of trying to pull it from the official docker store.
+* **[Optional] ENABLE_INTERNET_ACCESS**: allows to enable internet access for this plugin. If enabled, the container will be placed in a network with internet access. **WARNING** this could result in samples leaked to the vendors of the plugin.
+* **DISABLED**: set this value to 0 or False to enable respectively to 1 or True to disable the plugin .
+
+**NOTE**: Each plugin could have own, additional configs. They are preset in the default config file and explained in the config file itself.
