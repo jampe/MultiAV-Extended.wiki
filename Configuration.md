@@ -84,7 +84,7 @@ DISABLED=1
 ```
 * **[Optional] SCAN_TIMEOUT**: overwrites the timeout of the scan call itself. if the scanner does not report any results after the timeout expires, the result will be set to "timeout".
 * **[Optional] DOCKER_BUILD_URL_OVERRIDE**: can be used to set an URL from which the system will build the container instead of trying to pull it from the official docker store.
-* **[Optional] ENABLE_INTERNET_ACCESS**: allows to enable internet access for this plugin. If enabled, the container will be placed in a network with internet access. **WARNING** this could result in samples leaked to the vendors of the plugin.
+* **[Optional] ENABLE_INTERNET_ACCESS**: allows to enable internet access for this plugin. If enabled (value set to 1), the container will be placed in a network with internet access. **WARNING** this could result in samples leaked to the vendors of the plugin.
 * **DISABLED**: set this value to 0 or False to enable respectively to 1 or True to disable the plugin .
 
 **NOTE**: Each plugin could have own, additional configs. They are preset in the default config file and explained in the config file itself.
