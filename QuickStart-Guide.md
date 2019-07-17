@@ -29,7 +29,7 @@ pip3 install -e .
 ```
 
 # Configuration
-MultiAV:Extended is configured via one config file called config.cfg. The file is annotated with additional comments explaining most of the parameters. For additional information about the configuration file, checkout the config.cfg page of the wiki [here]().
+MultiAV:Extended is configured via one config file called config.cfg. The file is annotated with additional comments explaining most of the parameters. For additional information about the configuration file, checkout the config.cfg page of the wiki [here](https://github.com/danieljampen/multiav/wiki/Configuration).
 ```
 vi multiav/config.cfg
 ```
