@@ -6,6 +6,9 @@ Returns a list of all samples in the db along with some properties
 No parameters
 ### Response
 ```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
 [
   {
     "id": 1,
@@ -21,8 +24,13 @@ No parameters
 ]
 ```
 ### Error codes
-**400 BadRequest**
+**400 Bad Request**
+
+Response
 ```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
 {
   "error": "invalid sample id"
 }
