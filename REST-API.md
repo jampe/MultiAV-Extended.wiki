@@ -1,8 +1,10 @@
-# GET /api/v1/sample
+## GET /api/v1/sample
 Returns a list of all samples in the db along with some properties
 ### Request
-`GET /api/v1/sample`
-### Parameter description
+```
+GET /api/v1/sample
+```
+### Request Parameter Description
 No parameters
 ### Response
 ```
@@ -35,30 +37,51 @@ Content-Type: application/json
   "error": "invalid sample id"
 }
 ```
-# POST /api/v1/sample
+## POST /api/v1/sample
 This endpoint is used to upload a new sample to the system. 
 ### Request
 ```
 POST /api/upload
 
-```
-**URI Parameters**
-### Response
-```
 {
-	"id": INT,
-	"hashes": {
-		"md5": STRING,
-		"sha1": STRING,
-		"sha256": STRING
-	},
-	"file": {
-		"name": STRING,
-		"size": INT,
-	}
+  "allow_internet": STRING,
+  "minspeed": INT,
+  "sample": STRING,
+  "sample_name": STRING
 }
 ```
-The `id` field represents the id of the corresponding report and can be used to query the results via the /api/report endpoint.
-# GET /api/search
+### Request Parameter Description
+* **allow_internet**: True, False - Specifies whether the system is allowed to scan the sample with containers which have internet access.
+* **minspeed**: -1, 0, 1, 2, 3 - MultiAV will use only scanners which are faster than the provided speed level. -1 = Ultra, 0 = Fast, 1 = Medium, 2 = Slow, 3 = All
+* **sample**: BASE64 - Base64 encoded sample
+* **sample_name**: String - Filename of the sample
+### Response
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
 
-# GET /api/report
+{
+  "id": INT,
+  "hashes": {
+    "md5": STRING,
+    "sha1": STRING,
+    "sha256": STRING
+  },
+  "file": {
+    "name": STRING,
+    "size": INT,
+}
+}
+```
+### Error codes
+**400 Bad Request**
+
+Response
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": "invalid sample id"
+}
+```
