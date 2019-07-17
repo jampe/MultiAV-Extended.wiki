@@ -168,3 +168,4 @@ Content-Type: application/json
   "error": "invalid sample id"
 }
 ```
+If the end_date field is set, the scanning of this sample has been completed. Additionally, each scanner result in the result array contains the flags "queued" and "scanning" which can be used to determine the current state of the individual scans. The current state is represented by the flag which has 1 as it's value.
