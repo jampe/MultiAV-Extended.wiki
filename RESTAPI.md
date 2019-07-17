@@ -2,6 +2,8 @@
 Returns a list of all samples in the db along with some properties
 ### Request
 `GET /api/v1/sample`
+### Parameter description
+No parameters
 ### Response
 ```
 [
@@ -18,7 +20,13 @@ Returns a list of all samples in the db along with some properties
   ...
 ]
 ```
-
+### Error codes
+**400 BadRequest**
+```
+{
+  "error": "invalid sample id"
+}
+```
 # POST /api/v1/sample
 This endpoint is used to upload a new sample to the system. 
 ### Request
