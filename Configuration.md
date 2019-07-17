@@ -1,9 +1,18 @@
 # Structure
 There are two main parts of the configuration file. The first part `MULTIAV` configures general options of the MultiAV:Extended tool. The second part addresses the plugins to use where each plugin has its own section like `PLUGIN-A`.
 ```
+#=============================
+# General Settings Part
 [MULTIAV]
 VARIABLE=VALUE
 ...
+#=============================
+## Scan Strategy Settings Part
+SCAN_STRATEGY=VALUE
+....
+
+#=============================
+## Plugin Configuration Part
 [PLUGIN-A]
 VARIABLE=VALUE
 ...
