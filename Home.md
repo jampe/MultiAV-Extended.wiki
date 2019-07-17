@@ -1,4 +1,4 @@
-Welcome to the multiav wiki!
+Welcome to the MultiAV:Extended wiki!
 
 - [QuickStart Guide](https://github.com/danieljampen/multiav/wiki/QuickStart-Guide)
 - [Configuration Documentation](https://github.com/danieljampen/multiav/wiki/Configuration)
